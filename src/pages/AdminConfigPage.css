@@ -1,0 +1,482 @@
+/* AdminConfigPage.css */
+
+.ac-wrapper {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background-color: #111827;
+    /* Dark theme matching Admin */
+    color: #f9fafb;
+    font-family: 'Inter', 'Manrope', sans-serif;
+    padding: 32px 40px;
+    gap: 32px;
+}
+
+/* Header */
+.ac-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.ac-header-text {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.ac-title {
+    font-size: 28px;
+    font-weight: 800;
+    margin: 0;
+    color: #fff;
+}
+
+.ac-subtitle {
+    font-size: 15px;
+    color: #9ca3af;
+    margin: 0;
+}
+
+.ac-header-actions {
+    display: flex;
+    gap: 16px;
+}
+
+.ac-btn {
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: none;
+}
+
+.ac-btn-secondary {
+    background-color: transparent;
+    border: 1px solid #4b5563;
+    color: #d1d5db;
+}
+
+.ac-btn-secondary:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.ac-btn-primary {
+    background-color: #3b82f6;
+    color: #fff;
+}
+
+.ac-btn-primary:hover {
+    background-color: #2563eb;
+}
+
+/* Main Grid Layout */
+.ac-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 24px;
+    align-items: start;
+}
+
+@media (max-width: 1024px) {
+    .ac-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.ac-left-col {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* Common Card Style */
+.ac-card {
+    background-color: #151a2e;
+    /* Slightly different dark background for cards based on screenshot */
+    border: 1px solid #1f2937;
+    border-radius: 16px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.ac-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.ac-card-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.ac-card-title .material-symbols-outlined {
+    color: #3b82f6;
+    /* Blue icon logic from screenshot */
+    font-size: 20px;
+}
+
+.ac-link-action {
+    color: #3b82f6;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+}
+
+.ac-link-action:hover {
+    text-decoration: underline;
+}
+
+/* Flat Type Cards */
+.ac-type-card {
+    border: 1px solid #374151;
+    border-radius: 12px;
+    padding: 16px 20px;
+    background-color: transparent;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.ac-type-card.active {
+    border-color: #6366f1;
+    /* purple/indigo glow logic */
+    background-color: rgba(99, 102, 241, 0.05);
+}
+
+.ac-type-card:hover:not(.active) {
+    border-color: #4b5563;
+    background-color: rgba(255, 255, 255, 0.02);
+}
+
+.ac-type-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.ac-type-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+    margin: 0;
+}
+
+.ac-badge {
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.ac-badge.premium {
+    background-color: rgba(59, 130, 246, 0.15);
+    color: #60a5fa;
+}
+
+.ac-badge.standard {
+    background-color: rgba(16, 185, 129, 0.15);
+    color: #34d399;
+}
+
+.ac-type-specs {
+    display: flex;
+    gap: 24px;
+    color: #9ca3af;
+    font-size: 13px;
+}
+
+.ac-type-spec {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.ac-type-spec .material-symbols-outlined {
+    font-size: 16px;
+}
+
+.ac-type-tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.ac-type-tag {
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #d1d5db;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 11px;
+}
+
+.ac-dashed-card {
+    border: 1px dashed #4b5563;
+    border-radius: 12px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: #6b7280;
+    cursor: pointer;
+    transition: all 0.2s;
+    background-color: rgba(17, 24, 39, 0.3);
+}
+
+.ac-dashed-card:hover {
+    border-color: #6b7280;
+    color: #9ca3af;
+    background-color: rgba(17, 24, 39, 0.5);
+}
+
+/* Configuration Form */
+.ac-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.ac-label {
+    font-size: 11px;
+    font-weight: 800;
+    color: #9ca3af;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.ac-input-row {
+    display: flex;
+    gap: 16px;
+}
+
+.ac-input-row .ac-form-group {
+    flex: 1;
+}
+
+.ac-input,
+.ac-select,
+.ac-textarea {
+    background-color: #111827;
+    border: 1px solid #374151;
+    border-radius: 8px;
+    color: #fff;
+    font-family: inherit;
+    font-size: 14px;
+    padding: 12px 14px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.ac-input:focus,
+.ac-select:focus,
+.ac-textarea:focus {
+    border-color: #6366f1;
+}
+
+.ac-textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+/* Pricing Table */
+.ac-card-desc {
+    font-size: 13px;
+    color: #9ca3af;
+    margin: -12px 0 0 0;
+}
+
+.ac-toggle-btn {
+    background-color: #1f2937;
+    border: 1px solid #374151;
+    border-radius: 8px;
+    display: flex;
+    padding: 2px;
+}
+
+.ac-toggle-option {
+    padding: 6px 16px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #9ca3af;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.ac-toggle-option.active {
+    background-color: #3b82f6;
+    color: #fff;
+}
+
+.ac-pricing-table {
+    width: 100%;
+    margin-top: 16px;
+}
+
+.ac-pricing-header {
+    display: grid;
+    grid-template-columns: 2fr 1.5fr 1.5fr 1fr;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #1f2937;
+    font-size: 11px;
+    font-weight: 800;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.ac-pricing-row {
+    display: grid;
+    grid-template-columns: 2fr 1.5fr 1.5fr 1fr;
+    padding: 20px 0;
+    align-items: center;
+    border-bottom: 1px solid #1f2937;
+    border-radius: 12px;
+    margin-top: 8px;
+    /* Mimic the screenshot row layout which looks like isolated boxes */
+    background-color: #111827;
+    border: 1px solid #1f2937;
+    padding: 20px;
+}
+
+.ac-pricing-row:last-child {
+    border-bottom: 1px solid #1f2937;
+    /* Reset bottom border for cards style */
+}
+
+.ac-pricing-cell {
+    font-size: 14px;
+    font-weight: 600;
+    color: #d1d5db;
+}
+
+.ac-pricing-name {
+    color: #fff;
+    font-weight: 700;
+}
+
+.ac-pricing-base {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.ac-pricing-base span {
+    color: #6b7280;
+}
+
+.ac-floor-multi {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.ac-multi-val {
+    color: #34d399;
+    /* Green logic for multiplier */
+    font-weight: 700;
+}
+
+.ac-multi-val.zero {
+    color: #d1d5db;
+}
+
+.ac-multi-tag {
+    background-color: rgba(255, 255, 255, 0.05);
+    border-radius: 4px;
+    padding: 2px 6px;
+    font-size: 10px;
+    color: #6b7280;
+}
+
+.ac-pricing-total {
+    color: #3b82f6;
+    font-weight: 700;
+    font-size: 16px;
+    text-align: right;
+}
+
+/* Floor Multiplier Rules */
+.ac-rules-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.ac-rule-card {
+    background-color: #111827;
+    border: 1px solid #1f2937;
+    border-radius: 12px;
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.ac-rule-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.ac-rule-name {
+    font-size: 11px;
+    font-weight: 800;
+    color: #6b7280;
+    text-transform: uppercase;
+}
+
+.ac-rule-floors {
+    font-size: 14px;
+    color: #fff;
+}
+
+.ac-rule-value {
+    font-size: 16px;
+    font-weight: 700;
+    color: #3b82f6;
+}
+
+.ac-add-rule-btn {
+    grid-column: 1 / -1;
+    border: 1px dashed #4b5563;
+    background-color: transparent;
+    border-radius: 12px;
+    padding: 14px;
+    color: #9ca3af;
+    font-size: 13px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.ac-add-rule-btn:hover {
+    color: #fff;
+    border-color: #6b7280;
+    background-color: rgba(17, 24, 39, 0.5);
+}

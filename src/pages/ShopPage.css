@@ -1,0 +1,419 @@
+/* ShopPage.css */
+
+.shop-wrapper {
+    background-color: #111827;
+    color: #f9fafb;
+    min-height: 100vh;
+    padding: 40px 0 80px 0;
+    font-family: 'Manrope', sans-serif;
+}
+
+.shop-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.shop-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 48px;
+    flex-wrap: wrap;
+    gap: 24px;
+}
+
+.shop-title-area h1 {
+    font-size: 42px;
+    font-weight: 800;
+    color: #ffffff;
+    margin: 0 0 12px 0;
+    letter-spacing: -1.5px;
+}
+
+.shop-title-area p {
+    font-size: 16px;
+    color: #9ca3af;
+    margin: 0;
+    max-width: 500px;
+    line-height: 1.6;
+}
+
+.shop-filters-area {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+}
+
+.shop-date-wrap {
+    display: flex;
+    background-color: rgba(31, 41, 55, 0.5);
+    border: 1px solid #374151;
+    border-radius: 12px;
+    padding: 6px;
+}
+
+.shop-date-input {
+    display: flex;
+    flex-direction: column;
+    padding: 4px 12px;
+    border-right: 1px solid #374151;
+}
+
+.shop-date-input:last-child {
+    border-right: none;
+}
+
+.shop-date-input label {
+    font-size: 10px;
+    font-weight: 700;
+    color: #9ca3af;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+    letter-spacing: 0.5px;
+}
+
+.shop-date-input input {
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    outline: none;
+    font-family: inherit;
+    color-scheme: dark;
+}
+
+.shop-btn-filter {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #fff;
+    color: #111827;
+    border: none;
+    border-radius: 12px;
+    padding: 0 24px;
+    height: 52px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.shop-btn-filter:hover {
+    background-color: #f3f4f6;
+}
+
+.shop-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+    gap: 32px;
+}
+
+.shop-card {
+    background-color: #1f2937;
+    border-radius: 20px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #374151;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+
+.shop-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
+    border-color: #4b5563;
+}
+
+.shop-card-img-wrap {
+    position: relative;
+    height: 240px;
+    width: 100%;
+}
+
+.shop-card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.shop-card-badge {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    background-color: #fff;
+    color: #111827;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 6px 12px;
+    border-radius: 9999px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.shop-card-badge.premium {
+    background-color: #2b6cee;
+    color: #fff;
+}
+
+.shop-card-like {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 36px;
+    height: 36px;
+    background-color: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(4px);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.shop-card-like:hover {
+    background-color: #fff;
+    color: #ef4444;
+}
+
+.shop-card-content {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.shop-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 16px;
+}
+
+.shop-card-title {
+    font-size: 20px;
+    font-weight: 800;
+    color: #fff;
+    margin: 0;
+}
+
+.shop-card-price {
+    font-size: 20px;
+    font-weight: 800;
+    color: #3b82f6;
+    margin: 0;
+    display: flex;
+    align-items: baseline;
+}
+
+.shop-card-price span {
+    font-size: 12px;
+    color: #9ca3af;
+    font-weight: 600;
+    margin-left: 2px;
+}
+
+.shop-card-specs {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.shop-card-spec {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: #9ca3af;
+    font-weight: 500;
+}
+
+.shop-card-spec .material-symbols-outlined {
+    font-size: 16px;
+    color: #6b7280;
+}
+
+.shop-card-tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+}
+
+.shop-card-tag {
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #d1d5db;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 9999px;
+}
+
+.shop-card-btn {
+    width: 100%;
+    padding: 14px;
+    background-color: rgba(59, 130, 246, 0.1);
+    color: #3b82f6;
+    border: 1px solid rgba(59, 130, 246, 0.2);
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: auto;
+}
+
+.shop-card-btn:hover {
+    background-color: #3b82f6;
+    color: #fff;
+}
+
+.shop-card-btn-disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background-color: rgba(255, 255, 255, 0.05);
+    color: #9ca3af;
+    border-color: transparent;
+}
+
+.shop-card-btn-disabled:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+    color: #9ca3af;
+}
+
+.shop-units-dropdown {
+    background-color: #111827;
+    border-radius: 12px;
+    margin-top: 16px;
+    padding: 16px;
+    border: 1px solid #374151;
+    animation: fadeInDown 0.3s ease;
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.shop-unit-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #1f2937;
+}
+
+.shop-unit-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.shop-unit-item:first-child {
+    padding-top: 0;
+}
+
+.shop-unit-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.shop-unit-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+}
+
+.shop-unit-details {
+    font-size: 12px;
+    color: #9ca3af;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.shop-unit-dot {
+    width: 4px;
+    height: 4px;
+    background-color: #4b5563;
+    border-radius: 50%;
+}
+
+.shop-unit-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.shop-unit-price {
+    font-size: 16px;
+    font-weight: 800;
+    color: #fff;
+}
+
+.shop-unit-book-btn {
+    background-color: #3b82f6;
+    color: #fff;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.shop-unit-book-btn:hover {
+    background-color: #2563eb;
+}
+
+/* Pagination */
+.shop-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-top: 64px;
+}
+
+.shop-page-btn {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    color: #9ca3af;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    background: transparent;
+    border: 1px solid transparent;
+    transition: all 0.2s;
+}
+
+.shop-page-btn:hover {
+    background-color: #1f2937;
+    color: #fff;
+}
+
+.shop-page-btn.active {
+    background-color: #3b82f6;
+    color: #fff;
+}
+
+.shop-page-dots {
+    color: #6b7280;
+    letter-spacing: 2px;
+}
