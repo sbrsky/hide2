@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { BrowserRouter, Routes, Route, Outlet } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Outlet, useNavigate } from 'react-router-dom';
 import Home from './pages/Home';
 import SearchPage from './pages/SearchPage';
 import ShopPage from './pages/ShopPage';
@@ -18,6 +18,7 @@ import AdminOperationsPage from './pages/AdminOperationsPage';
 import AdminConfigPage from './pages/AdminConfigPage';
 import AdminMarketingPage from './pages/AdminMarketingPage';
 import AdminLayout from './pages/AdminLayout';
+import RoadmapPage from './pages/RoadmapPage';
 
 const Layout = () => {
   return (
@@ -50,6 +51,8 @@ const Layout = () => {
             <span className="material-symbols-outlined" style={{ fontSize: '1.25rem' }}>admin_panel_settings</span>
             Admin
           </button>
+          <RoadmapButton />
+          <NexusButton />
         </div>
       </header>
 
@@ -83,6 +86,46 @@ const Layout = () => {
   );
 };
 
+function RoadmapButton() {
+  const navigate = useNavigate();
+  return (
+    <button
+      className="btn rm-nav-btn"
+      title="Project Roadmap"
+      onClick={() => navigate('/roadmap')}
+      aria-label="Open Roadmap"
+    >
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M3 17l4-8 5 5 3-4 4 8"/>
+        <circle cx="3" cy="17" r="1" fill="currentColor" stroke="none"/>
+        <circle cx="7" cy="9" r="1" fill="currentColor" stroke="none"/>
+        <circle cx="12" cy="14" r="1" fill="currentColor" stroke="none"/>
+        <circle cx="15" cy="10" r="1" fill="currentColor" stroke="none"/>
+        <circle cx="19" cy="17" r="1" fill="currentColor" stroke="none"/>
+      </svg>
+    </button>
+  );
+}
+
+function NexusButton() {
+  return (
+    <button
+      className="btn btn-outline"
+      title="Nexus AI Capital"
+      onClick={() => window.open('/nexus-ai.html', '_blank')}
+      aria-label="Nexus AI Capital"
+      style={{ display: 'flex', gap: '0.4rem', border: '1px solid #00f0ff', color: '#00f0ff', marginLeft: '0.5rem', background: 'rgba(0, 240, 255, 0.05)', padding: '0 12px' }}
+    >
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+        <polyline points="2 17 12 22 22 17"></polyline>
+        <polyline points="2 12 12 17 22 12"></polyline>
+      </svg>
+      NEXUS
+    </button>
+  );
+}
+
 export default function App() {
   useEffect(() => {
     console.log(`[Analytics] page view: ${window.location.pathname}`);
@@ -113,6 +156,7 @@ export default function App() {
           <Route path="analytics" element={<AdminAnalyticsPage />} />
           <Route path="community" element={<AdminCommunityPage />} />
         </Route>
+        <Route path="/roadmap" element={<RoadmapPage />} />
       </Routes>
     </BrowserRouter>
   );

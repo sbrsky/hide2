@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus AI Capital - Venture Fund 2.0</title>
+    <style>
+        /* CSS reset and base styles */
+        :root {
+            --bg-deep: #050508;
+            --ai-blue: #00f0ff;
+            --cap-gold: #ffd700;
+            --link-fushia: #ff007f;
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --text-main: #ffffff;
+            --text-dim: #a0a0b0;
+            --error-red: #ff3366;
+            --success-green: #00ff66;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Canvas Background */
+        #network-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Typography */
+        h1, h2, h3 {
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+        
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%; width: 50%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
+            transform: skewX(-20deg);
+            transition: 0.5s;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 10px 30px rgba(0, 240, 255, 0.1);
+            border-color: rgba(0, 240, 255, 0.3);
+        }
+
+        .glass-card:hover::before {
+            left: 150%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            padding: 2rem;
+        }
+
+        /* Pulsing Core */
+        .core-container {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            margin-bottom: 3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .core {
+            font-size: 6rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--ai-blue), var(--link-fushia));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: pulse-core 3s infinite alternate;
+            z-index: 2;
+        }
+
+        .ring {
+            position: absolute;
+            border-radius: 50%;
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            border-top-color: var(--ai-blue);
+            animation: spin linear infinite;
+        }
+
+        .ring-1 { width: 100%; height: 100%; animation-duration: 10s; }
+        .ring-2 { width: 140%; height: 140%; animation-duration: 15s; animation-direction: reverse; border-top-color: var(--link-fushia); }
+        .ring-3 { width: 180%; height: 180%; animation-duration: 20s; border-top-color: var(--cap-gold); border-style: dashed; }
+
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+        @keyframes pulse-core {
+            0% { filter: drop-shadow(0 0 10px var(--ai-blue)); transform: scale(0.95); }
+            100% { filter: drop-shadow(0 0 30px var(--link-fushia)); transform: scale(1.05); }
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, #fff, #a0a0b0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            color: var(--text-dim);
+            max-width: 800px;
+            margin-bottom: 3rem;
+            line-height: 1.5;
+        }
+
+        /* Buttons */
+        .btn-premium {
+            background: rgba(0, 240, 255, 0.1);
+            color: var(--ai-blue);
+            border: 1px solid var(--ai-blue);
+            padding: 1rem 3rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-radius: 30px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .btn-premium::after {
+            content: '';
+            position: absolute;
+            top: -2px; left: -2px; right: -2px; bottom: -2px;
+            background: linear-gradient(90deg, transparent, var(--ai-blue), transparent);
+            z-index: -1;
+            transform: translateX(-100%);
+        }
+
+        .btn-premium:hover {
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.4);
+            color: #fff;
+            background: rgba(0, 240, 255, 0.3);
+        }
+
+        .btn-premium:hover::after {
+            animation: laser-scan 1s forwards;
+        }
+
+        @keyframes laser-scan {
+            100% { transform: translateX(100%); }
+        }
+
+        /* Sections common */
+        section {
+            padding: 8rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 4rem;
+            color: #fff;
+        }
+
+        /* Reveal animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* VS Section */
+        .vs-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .vs-card {
+            min-height: 300px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .old-world {
+            border-color: rgba(255, 51, 102, 0.2);
+            color: var(--error-red);
+        }
+        .old-world h3 { color: var(--error-red); font-size: 2rem; margin-bottom: 1rem; }
+        .old-world p { color: #a0a0b0; }
+        .old-world:hover { border-color: var(--error-red); box-shadow: 0 0 30px rgba(255,51,102,0.1); }
+
+        .new-world {
+            border-color: rgba(0, 255, 102, 0.2);
+        }
+        .new-world h3 {
+            background: linear-gradient(90deg, var(--success-green), var(--ai-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 2rem; margin-bottom: 1rem;
+        }
+        .new-world p { color: #a0a0b0; }
+        .new-world:hover { border-color: var(--success-green); box-shadow: 0 0 30px rgba(0,255,102,0.1); }
+
+        /* Glitch Effect */
+        .glitch:hover {
+            animation: glitch-anim 0.3s infinite;
+        }
+        @keyframes glitch-anim {
+            0% { transform: translate(0) }
+            20% { transform: translate(-2px, 2px) }
+            40% { transform: translate(-2px, -2px) }
+            60% { transform: translate(2px, 2px) }
+            80% { transform: translate(2px, -2px) }
+            100% { transform: translate(0) }
+        }
+
+        /* Workflow Section - Main Infographic */
+        .workflow {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            position: relative;
+        }
+
+        /* The glowing connecting line */
+        .workflow::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: rgba(255,255,255,0.1);
+            transform: translateX(-50%);
+            z-index: -1;
+        }
+
+        .flow-line-active {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--ai-blue), var(--link-fushia), var(--cap-gold));
+            transform: translateX(-50%);
+            box-shadow: 0 0 15px var(--ai-blue);
+            z-index: -1;
+            height: 0; /* Animated via JS */
+            transition: height 0.5s ease;
+        }
+
+        .flow-step {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            justify-content: space-between;
+        }
+
+        .flow-step:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .flow-content {
+            width: 45%;
+            padding: 2rem;
+            opacity: 0.5;
+            transition: all 0.5s;
+        }
+
+        .flow-icon-container {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: var(--bg-deep);
+            border: 2px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            z-index: 2;
+            transition: all 0.5s;
+        }
+
+        /* Active state for steps */
+        .flow-step.active .flow-content {
+            opacity: 1;
+            transform: scale(1.05);
+            border-color: var(--ai-blue);
+            box-shadow: 0 0 30px rgba(0, 240, 255, 0.15);
+        }
+
+        .flow-step.active .flow-icon-container {
+            border-color: var(--ai-blue);
+            box-shadow: 0 0 20px var(--ai-blue);
+            color: var(--ai-blue);
+        }
+        
+        .flow-step.finale.active .flow-icon-container {
+            border-color: var(--cap-gold);
+            box-shadow: 0 0 20px var(--cap-gold);
+            color: var(--cap-gold);
+        }
+        .flow-step.finale.active .flow-content {
+            border-color: var(--cap-gold);
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.15);
+        }
+
+        .flow-content h4 { margin-bottom: 0.5rem; font-size: 1.2rem; color: #fff; }
+        .flow-content p { color: var(--text-dim); font-size: 0.95rem; }
+
+        /* Unit Economics */
+        .unit-eco {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+        
+        .vessel {
+            padding: 2rem;
+            text-align: center;
+            border-radius: 20px;
+            position: relative;
+        }
+        
+        .trad-fund {
+            border: 1px dashed var(--error-red);
+        }
+        
+        .nexus-fund {
+            border: 1px solid rgba(255,215,0,0.5);
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .split-bar {
+            display: flex;
+            height: 60px;
+            border-radius: 30px;
+            overflow: hidden;
+            margin: 1.5rem 0;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+        }
+
+        .split-cash {
+            width: 50%;
+            background: linear-gradient(45deg, #aa8800, var(--cap-gold));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #000;
+        }
+
+        .split-dev {
+            width: 50%;
+            background: linear-gradient(45deg, #0088aa, var(--ai-blue));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #000;
+        }
+
+        .factory-link {
+            border: 1px solid var(--ai-blue);
+            padding: 1rem;
+            border-radius: 12px;
+            background: rgba(0, 240, 255, 0.05);
+            animation: pulse-border 2s infinite;
+        }
+
+        @keyframes pulse-border {
+            0% { box-shadow: 0 0 0 0 rgba(0, 240, 255, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(0, 240, 255, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(0, 240, 255, 0); }
+        }
+
+        /* Dashboard */
+        .dash-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .dash-card {
+            text-align: center;
+        }
+
+        .dash-card .icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--link-fushia);
+        }
+
+        /* CTA */
+        .cta-section {
+            text-align: center;
+            padding: 10rem 2rem;
+            position: relative;
+        }
+
+        .black-hole {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 0; height: 0;
+            background: #fff;
+            border-radius: 50%;
+            box-shadow: 0 0 100px 50px #fff;
+            z-index: -1;
+            opacity: 0;
+            transition: all 1s ease;
+        }
+
+        .cta-section.active .black-hole {
+            width: 300px; height: 300px;
+            opacity: 0.1;
+            /* In a real scenario it would transition to bright light */
+        }
+
+        .cta-section h2 {
+            font-size: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .vs-grid, .dash-grid, .unit-eco { grid-template-columns: 1fr; }
+            .flow-step, .flow-step:nth-child(even) { flex-direction: column; text-align: center; }
+            .flow-content { width: 100%; margin-top: 1rem; }
+            .workflow::before, .flow-line-active { left: 50%; }
+            .hero h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="network-canvas"></canvas>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="core-container">
+            <div class="ring ring-1"></div>
+            <div class="ring ring-2"></div>
+            <div class="ring ring-3"></div>
+            <div class="core">N</div>
+        </div>
+        <h1>Nexus AI Capital</h1>
+        <p>Венчурный Фонд 2.0: ИИ заменяет разработку, устраняет риски, масштабирует прибыль.</p>
+        <button class="btn-premium">Стать Партнером</button>
+    </section>
+
+    <!-- Problem vs Solution -->
+    <section class="reveal">
+        <h2 class="section-title">Execution: Старый подход vs Nexus</h2>
+        <div class="vs-grid">
+            <div class="glass-card old-world glitch">
+                <h3>Стартапы 2024</h3>
+                <p>90% провал из-за Execution (нет команды, слив бюджета на Dev, долгий Time-to-Market). Зависимость от человеческого фактора.</p>
+                <div style="margin-top: 2rem; height: 50px; background: repeating-linear-gradient(45deg, rgba(255,51,102,0.2), rgba(255,51,102,0.2) 10px, transparent 10px, transparent 20px);"></div>
+            </div>
+            <div class="glass-card new-world">
+                <h3>Nexus Мир (2026)</h3>
+                <p>Покрываем 100% разработки ИИ-Фабрикой. Фаундер фокусируется только на Vision и Sales. Предсказуемый результат и скорость.</p>
+                <div style="margin-top: 2rem; display:flex; gap:10px;">
+                    <div style="flex:1; background: var(--success-green); height: 50px; border-radius: 5px;"></div>
+                    <div style="flex:1; background: var(--ai-blue); height: 50px; border-radius: 5px;"></div>
+                    <div style="flex:1; background: var(--link-fushia); height: 50px; border-radius: 5px;"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI-Gate Workflow -->
+    <section class="reveal">
+        <h2 class="section-title">AI-Gate Workflow</h2>
+        <div class="workflow" id="workflow">
+            <div class="flow-line-active" id="flow-line"></div>
+            
+            <div class="flow-step">
+                <div class="glass-card flow-content">
+                    <h4>Холодная заявка</h4>
+                    <p>Загрузка Pitch Deck PDF. Вход в цифровую воронку.</p>
+                </div>
+                <div class="flow-icon-container">📄</div>
+                <div style="width: 45%;"></div>
+            </div>
+
+            <div class="flow-step">
+                <div style="width: 45%;"></div>
+                <div class="flow-icon-container">👁️</div>
+                <div class="glass-card flow-content">
+                    <h4>AI Screening</h4>
+                    <p>Парсинг деков, анализ рынка, конкурентов, поиск red flags. Скоринг 1 уровня за секунды.</p>
+                </div>
+            </div>
+
+            <div class="flow-step">
+                <div class="glass-card flow-content">
+                    <h4>AI-Pitch Интервью</h4>
+                    <p>5-минутный онлайн-питч. ИИ слушает, задает вопросы, оценивает стрессоустойчивость и адекватность.</p>
+                </div>
+                <div class="flow-icon-container">🎙️</div>
+                <div style="width: 45%;"></div>
+            </div>
+
+            <div class="flow-step">
+                <div style="width: 45%;"></div>
+                <div class="flow-icon-container">🛡️</div>
+                <div class="glass-card flow-content">
+                    <h4>Вердикт & Advisory</h4>
+                    <p>Автоматический отчет: Слабые/Сильные стороны, что улучшить. Точность оценки >90%.</p>
+                </div>
+            </div>
+
+            <div class="flow-step finale">
+                <div class="glass-card flow-content">
+                    <h4>Human Connection</h4>
+                    <p>Человек подключается только на финале для Deal Making, уже имея полный ИИ-анализ на руках.</p>
+                </div>
+                <div class="flow-icon-container">🤝</div>
+                <div style="width: 45%;"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Business Model -->
+    <section class="reveal">
+        <h2 class="section-title">Как мы устраняем риск Execution</h2>
+        <div class="unit-eco">
+            <div class="glass-card trad-fund">
+                <h3>Традиционный Фонд</h3>
+                <p style="margin: 1rem 0; color: var(--text-dim);">Инвестиция $100k → 100% кэш стартапу</p>
+                <div style="width: 100%; height: 40px; background: rgba(255,255,255,0.1); border-radius: 20px; display:flex; align-items:center; justify-content:center;">$100k Cash</div>
+                <p style="margin-top: 1rem; font-size: 0.9rem; color: var(--error-red);">Фаундер ищет команду, тратит 6 месяцев, риск провала 90%.</p>
+            </div>
+
+            <div class="glass-card nexus-fund">
+                <h3>Nexus AI Модель</h3>
+                <p style="color: var(--text-dim);">Инвестиция $100k разделяется в момент сделки</p>
+                <div class="split-bar">
+                    <div class="split-cash">$50k Оперрасходы</div>
+                    <div class="split-dev">$50k Dev Credit</div>
+                </div>
+                <div class="factory-link">
+                    <h4 style="color: var(--ai-blue); margin-bottom: 0.5rem;">Наша AI-Фабрика разработки</h4>
+                    <p style="font-size: 0.85rem; color: #a0a0b0;">Инвестор контролирует целевое использование денег. Код пишется нашей фабрикой под присмотром опытного CTO. Стартап получает MVP за недели, а не месяцы.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Investor Dashboard -->
+    <section class="reveal">
+        <h2 class="section-title">Гибридный подход к капиталу (Синдикат)</h2>
+        <div class="dash-grid">
+            <div class="glass-card dash-card">
+                <div class="icon">🏦</div>
+                <h4>Base Pool</h4>
+                <p style="margin-top: 1rem; color: var(--text-dim); font-size: 0.9rem;">Инвестиции в общий фонд. Автоматическое распределение ИИ по лучшим сделкам с балансировкой рисков.</p>
+            </div>
+            <div class="glass-card dash-card">
+                <div class="icon">🎯</div>
+                <h4>Selective Deal</h4>
+                <p style="margin-top: 1rem; color: var(--text-dim); font-size: 0.9rem;">ЛП (Лимитированные партнеры) могут доинвестировать в конкретный стартап с самым высоким ИИ-скорингом.</p>
+            </div>
+            <div class="glass-card dash-card">
+                <div class="icon">📈</div>
+                <h4>Dashboard инвестора</h4>
+                <p style="margin-top: 1rem; color: var(--text-dim); font-size: 0.9rem;">Real-time метрики: ROI, Efficiency разработки силами ИИ Фабрики, статус интеграции.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section reveal">
+        <div class="black-hole"></div>
+        <h2>Мы не просто даем деньги.<br><span style="color: var(--ai-blue)">Мы гарантируем постройку продукта.</span></h2>
+        <p style="color: var(--text-dim); font-size: 1.2rem; margin-bottom: 3rem;">Становись частью Nexus AI Capital.</p>
+        <button class="btn-premium">Связаться для Co-founder оффера</button>
+    </section>
+
+    <script>
+        // --- Generative Canvas Background (Nodes forming connections) ---
+        const canvas = document.getElementById('network-canvas');
+        const ctx = canvas.getContext('2d');
+        
+        let width, height;
+        let nodes = [];
+        const numNodes = 80;
+        let mouse = { x: null, y: null, radius: 150 };
+
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        window.addEventListener('mousemove', (e) => {
+            mouse.x = e.clientX;
+            mouse.y = e.clientY;
+        });
+        window.addEventListener('mouseout', () => {
+            mouse.x = null;
+            mouse.y = null;
+        });
+
+        class Node {
+            constructor() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.vx = (Math.random() - 0.5) * 0.5;
+                this.vy = (Math.random() - 0.5) * 0.5;
+                this.radius = Math.random() * 2 + 1;
+            }
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+
+                if (this.x < 0 || this.x > width) this.vx = -this.vx;
+                if (this.y < 0 || this.y > height) this.vy = -this.vy;
+
+                // Mouse interaction
+                if (mouse.x) {
+                    let dx = mouse.x - this.x;
+                    let dy = mouse.y - this.y;
+                    let distance = Math.sqrt(dx * dx + dy * dy);
+                    if (distance < mouse.radius) {
+                        this.x -= dx * 0.02;
+                        this.y -= dy * 0.02;
+                    }
+                }
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(0, 240, 255, 0.5)';
+                ctx.fill();
+            }
+        }
+
+        for (let i = 0; i < numNodes; i++) nodes.push(new Node());
+
+        function animateCanvas() {
+            requestAnimationFrame(animateCanvas);
+            ctx.clearRect(0, 0, width, height);
+
+            for (let i = 0; i < nodes.length; i++) {
+                nodes[i].update();
+                nodes[i].draw();
+
+                for (let j = i; j < nodes.length; j++) {
+                    let dx = nodes[i].x - nodes[j].x;
+                    let dy = nodes[i].y - nodes[j].y;
+                    let distance = Math.sqrt(dx * dx + dy * dy);
+
+                    if (distance < 120) {
+                        ctx.beginPath();
+                        ctx.strokeStyle = `rgba(0, 240, 255, ${1 - distance/120})`;
+                        ctx.lineWidth = 0.5;
+                        ctx.moveTo(nodes[i].x, nodes[i].y);
+                        ctx.lineTo(nodes[j].x, nodes[j].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+        animateCanvas();
+
+        // --- Intersection Observer for Scroll Animations ---
+        const reveals = document.querySelectorAll('.reveal');
+        
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        reveals.forEach(reveal => revealObserver.observe(reveal));
+
+        // --- Workflow Scroll Logic ---
+        const flowSteps = document.querySelectorAll('.flow-step');
+        const flowLine = document.getElementById('flow-line');
+        const workflowSection = document.getElementById('workflow');
+
+        window.addEventListener('scroll', () => {
+            if(!workflowSection) return;
+            const rect = workflowSection.getBoundingClientRect();
+            // Check if workflow is in view
+            if(rect.top < window.innerHeight && rect.bottom > 0) {
+                // Calculate percentage of workflow visible
+                const scrolledIntoView = window.innerHeight - rect.top;
+                const totalHeight = rect.height + window.innerHeight / 2;
+                let percentage = scrolledIntoView / totalHeight;
+                if(percentage < 0) percentage = 0;
+                if(percentage > 1) percentage = 1;
+                
+                // Update line height
+                flowLine.style.height = `${percentage * 100}%`;
+
+                // Activate steps based on line crossing them
+                flowSteps.forEach((step, index) => {
+                    const stepRect = step.getBoundingClientRect();
+                    const lineBottom = rect.top + (rect.height * percentage); // approx screen Y of line end
+                    if(stepRect.top + stepRect.height/2 < lineBottom) {
+                        step.classList.add('active');
+                    } else {
+                        step.classList.remove('active');
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
